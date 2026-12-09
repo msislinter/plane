@@ -165,6 +165,8 @@
                   </td>
                 </tr>
               </table>
+              {% endif %} {% if update.changes.estimate_points or update.changes.estimate_categories %} <!-- Estimate changed --> 
+              {% if update.changes.estimate_points %}{% with estimate=update.changes.estimate_points %}{% include "emails/notifications/partials/estimate-change.html" %}{% endwith %}{% else %}{% with estimate=update.changes.estimate_categories %}{% include "emails/notifications/partials/estimate-change.html" %}{% endwith %}{% endif %} 
               {% endif %} {% if update.changes.blocking.new_value %} <!-- Blocking changed --> 
               <table role="presentation" style="padding-bottom: 15px; max-width: 100%" >
                 <tr style="overflow-wrap: break-word;">
